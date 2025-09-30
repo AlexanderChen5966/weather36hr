@@ -8,6 +8,9 @@ Weather36hr is a Flutter MVVM sample targeting the CWA 今明36小時 forecast. 
 2. Run `flutter pub get` to install dependencies.
 3. Launch the app with `flutter run`; additional features will arrive in later phases.
 
+## Environment Setup
+Refer to [docs/env-setup.md](docs/env-setup.md) for configuring `.env`, installing Dio + flutter_dotenv, and build-time configuration notes.
+
 ## Structure
 ```
 lib/
