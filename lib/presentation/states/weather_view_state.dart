@@ -34,6 +34,10 @@ class WeatherViewModelData {
   const WeatherViewModelData({
     this.locationDisplayName,
     this.periodSummaries = const [],
+    this.periodDetails = const [],
+    this.datasetDescription,
+    this.originalQuery,
+    this.aliasApplied = false,
   });
 
   /// Resolved location name after alias normalization.
@@ -41,6 +45,34 @@ class WeatherViewModelData {
 
   /// Human-readable summaries for each forecast window.
   final List<String> periodSummaries;
+
+  /// Structured detail per period for UI rendering.
+  final List<WeatherPeriodDetailViewModel> periodDetails;
+
+  /// Optional dataset description supplied by the API.
+  final String? datasetDescription;
+
+  /// The sanitized input used for fetching data.
+  final String? originalQuery;
+
+  /// Whether a 台／臺 alias was applied.
+  final bool aliasApplied;
+}
+
+class WeatherPeriodDetailViewModel {
+  const WeatherPeriodDetailViewModel({
+    required this.timeRange,
+    required this.weather,
+    required this.temperature,
+    required this.pop,
+    required this.comfort,
+  });
+
+  final String timeRange;
+  final String weather;
+  final String temperature;
+  final String pop;
+  final String comfort;
 }
 
 /// UI error categories that map to domain errors.

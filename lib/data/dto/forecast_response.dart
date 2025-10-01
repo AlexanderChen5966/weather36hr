@@ -17,6 +17,18 @@ class ForecastResponseDto {
 
   /// Forecast payload containing location-based entries.
   final ForecastRecordsDto? records;
+
+  factory ForecastResponseDto.fromJson(Map<String, dynamic> json) {
+    return ForecastResponseDto(
+      success: json['success']?.toString() ?? '',
+      result: json['result'] is Map<String, dynamic>
+          ? ForecastResultDto.fromJson(json['result'] as Map<String, dynamic>)
+          : null,
+      records: json['records'] is Map<String, dynamic>
+          ? ForecastRecordsDto.fromJson(json['records'] as Map<String, dynamic>)
+          : null,
+    );
+  }
 }
 
 class ForecastResultDto {
@@ -30,6 +42,18 @@ class ForecastResultDto {
 
   /// Descriptions of the fields included in the dataset.
   final List<ForecastFieldDto> fields;
+
+  factory ForecastResultDto.fromJson(Map<String, dynamic> json) {
+    final fields = (json['fields'] as List?)
+            ?.whereType<Map<String, dynamic>>()
+            .map(ForecastFieldDto.fromJson)
+            .toList() ??
+        const [];
+    return ForecastResultDto(
+      resourceId: json['resource_id']?.toString() ?? '',
+      fields: fields,
+    );
+  }
 }
 
 class ForecastFieldDto {
@@ -47,6 +71,14 @@ class ForecastFieldDto {
 
   /// Additional field information or description when provided.
   final String? info;
+
+  factory ForecastFieldDto.fromJson(Map<String, dynamic> json) {
+    return ForecastFieldDto(
+      id: json['id']?.toString() ?? '',
+      type: json['type']?.toString() ?? '',
+      info: json['info']?.toString(),
+    );
+  }
 }
 
 class ForecastRecordsDto {
@@ -60,6 +92,18 @@ class ForecastRecordsDto {
 
   /// Forecast entries per location.
   final List<ForecastLocationDto> locations;
+
+  factory ForecastRecordsDto.fromJson(Map<String, dynamic> json) {
+    final locations = (json['location'] as List?)
+            ?.whereType<Map<String, dynamic>>()
+            .map(ForecastLocationDto.fromJson)
+            .toList() ??
+        const [];
+    return ForecastRecordsDto(
+      datasetDescription: json['datasetDescription']?.toString() ?? '',
+      locations: locations,
+    );
+  }
 }
 
 class ForecastLocationDto {
@@ -85,6 +129,21 @@ class ForecastLocationDto {
 
   /// Collection of weather elements (Wx, PoP, MinT, MaxT, CI, etc.).
   final List<ForecastWeatherElementDto> weatherElements;
+
+  factory ForecastLocationDto.fromJson(Map<String, dynamic> json) {
+    final elements = (json['weatherElement'] as List?)
+            ?.whereType<Map<String, dynamic>>()
+            .map(ForecastWeatherElementDto.fromJson)
+            .toList() ??
+        const [];
+    return ForecastLocationDto(
+      locationName: json['locationName']?.toString() ?? '',
+      geocode: json['geocode']?.toString(),
+      latitude: json['lat']?.toString(),
+      longitude: json['lon']?.toString(),
+      weatherElements: elements,
+    );
+  }
 }
 
 class ForecastWeatherElementDto {
@@ -102,6 +161,19 @@ class ForecastWeatherElementDto {
 
   /// Time-segmented readings for this element.
   final List<ForecastTimeRangeDto> timeRanges;
+
+  factory ForecastWeatherElementDto.fromJson(Map<String, dynamic> json) {
+    final times = (json['time'] as List?)
+            ?.whereType<Map<String, dynamic>>()
+            .map(ForecastTimeRangeDto.fromJson)
+            .toList() ??
+        const [];
+    return ForecastWeatherElementDto(
+      elementName: json['elementName']?.toString() ?? '',
+      description: json['description']?.toString(),
+      timeRanges: times,
+    );
+  }
 }
 
 class ForecastTimeRangeDto {
@@ -119,6 +191,17 @@ class ForecastTimeRangeDto {
 
   /// Raw parameter payload describing the value for this window.
   final ForecastParameterDto parameter;
+
+  factory ForecastTimeRangeDto.fromJson(Map<String, dynamic> json) {
+    final parameterJson = json['parameter'] as Map<String, dynamic>?;
+    return ForecastTimeRangeDto(
+      startTime: json['startTime']?.toString() ?? '',
+      endTime: json['endTime']?.toString() ?? '',
+      parameter: ForecastParameterDto.fromJson(
+        parameterJson ?? const <String, dynamic>{},
+      ),
+    );
+  }
 }
 
 class ForecastParameterDto {
@@ -136,4 +219,12 @@ class ForecastParameterDto {
 
   /// Optional unit (e.g. `%`, `℃`); often omitted for qualitative data.
   final String? parameterUnit;
+
+  factory ForecastParameterDto.fromJson(Map<String, dynamic> json) {
+    return ForecastParameterDto(
+      parameterName: json['parameterName']?.toString() ?? '',
+      parameterValue: json['parameterValue']?.toString(),
+      parameterUnit: json['parameterUnit']?.toString(),
+    );
+  }
 }

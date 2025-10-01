@@ -2,40 +2,29 @@ import 'package:flutter/material.dart';
 
 /// Shown when no search has been initiated yet.
 class WeatherEmptyView extends StatelessWidget {
-  const WeatherEmptyView({
-    super.key,
-    required this.onSearch,
-  });
-
-  final Future<void> Function(String location) onSearch;
+  const WeatherEmptyView({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final controller = TextEditingController();
+    final theme = Theme.of(context);
     return Center(
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 24),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            const Icon(Icons.search, size: 48),
-            const SizedBox(height: 16),
-            TextField(
-              controller: controller,
-              decoration: const InputDecoration(
-                labelText: 'Enter city or county',
-                border: OutlineInputBorder(),
-              ),
-              textInputAction: TextInputAction.search,
-              onSubmitted: onSearch,
-            ),
-            const SizedBox(height: 12),
-            ElevatedButton(
-              onPressed: () => onSearch(controller.text),
-              child: const Text('Check Forecast'),
-            ),
-          ],
-        ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          const Icon(Icons.landscape, size: 64),
+          const SizedBox(height: 16),
+          Text(
+            '輸入台灣縣市名稱即可查詢今明36小時天氣',
+            style: theme.textTheme.titleMedium,
+            textAlign: TextAlign.center,
+          ),
+          // const SizedBox(height: 8),
+          // Text(
+          //   '支援台／臺別名，自動幫您匹配正名。',
+          //   style: theme.textTheme.bodySmall,
+          //   textAlign: TextAlign.center,
+          // ),
+        ],
       ),
     );
   }

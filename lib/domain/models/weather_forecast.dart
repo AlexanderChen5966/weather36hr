@@ -9,6 +9,8 @@ class WeatherForecast {
     this.longitude,
     this.description,
     required this.periods,
+    required this.originalQuery,
+    required this.aliasApplied,
   });
 
   /// Display name of the city or county returned by the API.
@@ -28,4 +30,10 @@ class WeatherForecast {
 
   /// Ordered collection of weather periods matched by their time windows.
   final List<WeatherPeriod> periods;
+
+  /// The sanitized query the user last entered.
+  final String originalQuery;
+
+  /// Indicates whether a 台／臺 alias was applied during lookup.
+  final bool aliasApplied;
 }
