@@ -32,3 +32,5 @@ Each empty directory contains a `.keep` placeholder until implementations land.
 
 ## Docs Index
 - `docs/spec.md`: project overview, requirements, architecture, and testing plan.
+- `docs/env-setup.md`: environment configuration workflow.
+- `docs/env-verify.md`: checklist to confirm .env and dependencies.
