@@ -7,21 +7,21 @@ import 'package:weather36hr/domain/repositories/weather_repository.dart';
 
 import '../states/weather_view_state.dart';
 
-/// Contract exposed to UI widgets for orchestrating weather data requests.
+/// 提供給 UI 端協調天氣資料請求的介面。
 abstract class WeatherViewModel {
-  /// Latest emitted state for synchronous reads.
+  /// 方便同步取得的最新狀態。
   WeatherViewState get currentState;
 
-  /// Stream of state updates for reactive listeners.
+  /// 狀態更新的串流，供監聽使用。
   Stream<WeatherViewState> get states;
 
-  /// Load the forecast for the provided [locationAlias].
+  /// 以指定的地名別名發送預報請求。
   Future<void> loadWeather(String locationAlias);
 
-  /// Reset to the idle state and clear any cached forecast.
+  /// 重置為 Idle 狀態並清空快取。
   Future<void> reset();
 
-  /// Dispose resources such as controllers or subscriptions.
+  /// 釋放控制器或訂閱等資源。
   Future<void> dispose();
 }
 

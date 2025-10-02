@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../states/weather_view_state.dart';
 
-/// Presents the resolved forecast data to the user.
+/// 顯示整理後的預報資訊。
 class WeatherResultView extends StatelessWidget {
   const WeatherResultView({
     super.key,

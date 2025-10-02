@@ -1,35 +1,35 @@
-/// Discriminated union of the four UI states rendered by the weather screen.
+/// 天氣畫面的四種 UI 狀態定義。
 sealed class WeatherViewState {
   const WeatherViewState();
 }
 
-/// Idle before the user requests data or after a reset.
+/// 初始或重置後的靜止狀態。
 class WeatherIdleState extends WeatherViewState {
   const WeatherIdleState();
 }
 
-/// In-progress fetch or refresh.
+/// 正在載入或重新整理資料。
 class WeatherLoadingState extends WeatherViewState {
   const WeatherLoadingState();
 }
 
-/// Successfully loaded forecast data ready for presentation.
+/// 成功取得預報，準備顯示內容。
 class WeatherLoadedState extends WeatherViewState {
   const WeatherLoadedState(this.model);
 
-  /// UI-facing payload for the currently selected location.
+  /// 提供給 UI 顯示的資料模型。
   final WeatherViewModelData model;
 }
 
-/// Captures categorized failures surfaced in the UI.
+/// 代表 UI 所顯示的錯誤類型。
 class WeatherErrorState extends WeatherViewState {
   const WeatherErrorState(this.type);
 
-  /// Error category aligned with domain-level failures.
+  /// 與 Domain 錯誤對應的分類。
   final WeatherViewErrorType type;
 }
 
-/// Placeholder for the normalized data consumed by widgets.
+/// Widget 所使用的正規化資料容器。
 class WeatherViewModelData {
   const WeatherViewModelData({
     this.locationDisplayName,
@@ -40,22 +40,22 @@ class WeatherViewModelData {
     this.aliasApplied = false,
   });
 
-  /// Resolved location name after alias normalization.
+  /// 正規化後的地名。
   final String? locationDisplayName;
 
-  /// Human-readable summaries for each forecast window.
+  /// 各預報區間的文字摘要。
   final List<String> periodSummaries;
 
-  /// Structured detail per period for UI rendering.
+  /// 每個時段的詳細資料，供 UI 呈現。
   final List<WeatherPeriodDetailViewModel> periodDetails;
 
-  /// Optional dataset description supplied by the API.
+  /// API 提供的資料描述（可為空）。
   final String? datasetDescription;
 
-  /// The sanitized input used for fetching data.
+  /// 發送請求時的整理後輸入。
   final String? originalQuery;
 
-  /// Whether a 台／臺 alias was applied.
+  /// 是否有套用台／臺別名。
   final bool aliasApplied;
 }
 
@@ -75,7 +75,7 @@ class WeatherPeriodDetailViewModel {
   final String comfort;
 }
 
-/// UI error categories that map to domain errors.
+/// 對應到 Domain 錯誤的 UI 分類。
 enum WeatherViewErrorType {
   invalidInput,
   network,

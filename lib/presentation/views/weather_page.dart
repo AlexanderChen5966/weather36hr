@@ -9,7 +9,7 @@ import 'widgets/error_view.dart';
 import 'widgets/loading_view.dart';
 import 'widgets/result_view.dart';
 
-/// Top-level page that renders weather data based on the current view state.
+/// 根頁面，依照目前的 ViewState 顯示對應的天氣內容。
 class WeatherPage extends StatefulWidget {
   const WeatherPage({
     super.key,

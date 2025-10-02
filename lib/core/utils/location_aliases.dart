@@ -1,4 +1,4 @@
-/// Canonical mapping for 台／臺 aliases used during location normalization.
+/// 台／臺別名的對照表，供地名正規化使用。
 const Map<String, String> kAliasToCanonical = <String, String>{
   '台北市': '臺北市',
   '台中市': '臺中市',
@@ -8,7 +8,7 @@ const Map<String, String> kAliasToCanonical = <String, String>{
   '台灣': '臺灣',
 };
 
-/// Returns the canonical (臺) value when the provided [value] is a known alias.
+/// 若輸入命中別名，回傳對應的正體（臺）。
 String canonicalizeTaiVariants(String value) {
   return kAliasToCanonical[value] ?? value;
 }

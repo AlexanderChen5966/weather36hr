@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-/// Displays a lightweight inline loading indicator.
+/// 於頁面內顯示簡潔的載入指示。
 class WeatherLoadingView extends StatelessWidget {
   const WeatherLoadingView({super.key});
 

@@ -1,7 +1,6 @@
-/// Placeholder DTOs mapping the CWA 今明36小時 forecast response structure.
+/// 此處定義中央氣象局今明 36 小時預報的回傳結構。
 ///
-/// These classes intentionally omit parsing logic; conversion from raw JSON
-/// will be implemented in a later task.
+/// 這些類別僅描述欄位，原本預計後續才加入 JSON 解析邏輯。
 class ForecastResponseDto {
   const ForecastResponseDto({
     required this.success,
@@ -9,13 +8,13 @@ class ForecastResponseDto {
     this.records,
   });
 
-  /// String flag that reads `"true"` when the API request succeeds.
+  /// API 成功時會回傳字串 `"true"`。
   final String success;
 
-  /// Metadata describing the dataset when available.
+  /// 若存在會描述資料集的中繼資訊。
   final ForecastResultDto? result;
 
-  /// Forecast payload containing location-based entries.
+  /// 真正的預報內容，依地點聚合。
   final ForecastRecordsDto? records;
 
   factory ForecastResponseDto.fromJson(Map<String, dynamic> json) {
@@ -37,10 +36,10 @@ class ForecastResultDto {
     required this.fields,
   });
 
-  /// API resource identifier (e.g. `F-C0032-001`).
+  /// 資料集識別碼（例如 `F-C0032-001`）。
   final String resourceId;
 
-  /// Descriptions of the fields included in the dataset.
+  /// 包含欄位的描述清單。
   final List<ForecastFieldDto> fields;
 
   factory ForecastResultDto.fromJson(Map<String, dynamic> json) {
@@ -63,13 +62,13 @@ class ForecastFieldDto {
     this.info,
   });
 
-  /// Field identifier supplied by the API metadata.
+  /// API 中對應的欄位識別碼。
   final String id;
 
-  /// Data type descriptor supplied by the API (e.g. `String`, `Array`).
+  /// API 所標示的資料型別（如 `String`、`Array`）。
   final String type;
 
-  /// Additional field information or description when provided.
+  /// 額外說明或備註，可能為空。
   final String? info;
 
   factory ForecastFieldDto.fromJson(Map<String, dynamic> json) {
@@ -87,10 +86,10 @@ class ForecastRecordsDto {
     required this.locations,
   });
 
-  /// Human-readable dataset description (e.g. 今明 36 小時天氣預報).
+  /// 資料集描述文字（例如「今明 36 小時天氣預報」）。
   final String datasetDescription;
 
-  /// Forecast entries per location.
+  /// 各地點的預報清單。
   final List<ForecastLocationDto> locations;
 
   factory ForecastRecordsDto.fromJson(Map<String, dynamic> json) {
@@ -115,19 +114,19 @@ class ForecastLocationDto {
     required this.weatherElements,
   });
 
-  /// City or county name returned by the API.
+  /// API 回傳的縣市名稱。
   final String locationName;
 
-  /// Government-provided geocode identifier when present.
+  /// 政府資料中的地理代碼。
   final String? geocode;
 
-  /// Latitude of the location; string-based per the API contract.
+  /// 緯度，API 以字串提供。
   final String? latitude;
 
-  /// Longitude of the location; string-based per the API contract.
+  /// 經度，API 以字串提供。
   final String? longitude;
 
-  /// Collection of weather elements (Wx, PoP, MinT, MaxT, CI, etc.).
+  /// 天氣元素集合（Wx、PoP、MinT、MaxT、CI…）。
   final List<ForecastWeatherElementDto> weatherElements;
 
   factory ForecastLocationDto.fromJson(Map<String, dynamic> json) {
@@ -153,13 +152,13 @@ class ForecastWeatherElementDto {
     required this.timeRanges,
   });
 
-  /// Element identifier (e.g. `Wx`, `PoP`, `MinT`, `MaxT`, `CI`).
+  /// 元素名稱（如 `Wx`、`PoP`、`MinT` 等）。
   final String elementName;
 
-  /// Optional textual description of the element.
+  /// 元素的補充說明，可能為空。
   final String? description;
 
-  /// Time-segmented readings for this element.
+  /// 依時間區段拆分的觀測或預報資料。
   final List<ForecastTimeRangeDto> timeRanges;
 
   factory ForecastWeatherElementDto.fromJson(Map<String, dynamic> json) {
@@ -183,13 +182,13 @@ class ForecastTimeRangeDto {
     required this.parameter,
   });
 
-  /// Forecast window start time in ISO-8601 string format.
+  /// 預報區間的開始時間（ISO8601 字串）。
   final String startTime;
 
-  /// Forecast window end time in ISO-8601 string format.
+  /// 預報區間的結束時間（ISO8601 字串）。
   final String endTime;
 
-  /// Raw parameter payload describing the value for this window.
+  /// 對應的參數值，描述該時段的實際內容。
   final ForecastParameterDto parameter;
 
   factory ForecastTimeRangeDto.fromJson(Map<String, dynamic> json) {
@@ -211,13 +210,13 @@ class ForecastParameterDto {
     this.parameterUnit,
   });
 
-  /// Primary textual representation (e.g. `多雲時晴` or `30`).
+  /// 主要顯示值（例如「多雲時晴」或 `30`）。
   final String parameterName;
 
-  /// Optional numeric/category value provided for some elements.
+  /// 某些元素附帶的數值或分類值。
   final String? parameterValue;
 
-  /// Optional unit (e.g. `%`, `℃`); often omitted for qualitative data.
+  /// 單位（如 `%`、`℃`），質性資料可能缺省。
   final String? parameterUnit;
 
   factory ForecastParameterDto.fromJson(Map<String, dynamic> json) {

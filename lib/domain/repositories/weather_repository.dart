@@ -7,13 +7,11 @@ import 'package:weather36hr/data/services/weather_api_service.dart';
 import 'package:weather36hr/domain/models/weather_forecast.dart';
 import 'package:weather36hr/domain/models/weather_period.dart';
 
-/// Repository abstraction for retrieving normalized weather forecasts.
+/// 負責取得並正規化天氣預報的 Repository 介面。
 abstract class WeatherRepository {
-  /// Load the 36-hour forecast for the given [locationName].
+  /// 取得指定地名的今明 36 小時預報。
   ///
-  /// Implementations should normalize aliases (e.g. 台/臺), coordinate calls to
-  /// [WeatherApiService], map DTOs to domain models, and translate failures into
-  /// [WeatherError] instances.
+  /// 實作需處理台／臺別名、呼叫 [WeatherApiService]、將 DTO 轉成 Domain Model，並轉換錯誤為 [WeatherError]。
   Future<WeatherForecast> getForecast({
     required String locationName,
   });

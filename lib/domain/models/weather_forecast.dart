@@ -1,6 +1,6 @@
 import 'weather_period.dart';
 
-/// Domain aggregate for a location's 36-hour forecast.
+/// 單一地點的今明 36 小時預報彙總。
 class WeatherForecast {
   const WeatherForecast({
     required this.locationName,
@@ -13,27 +13,27 @@ class WeatherForecast {
     required this.aliasApplied,
   });
 
-  /// Display name of the city or county returned by the API.
+  /// API 回傳的縣市名稱，供畫面顯示。
   final String locationName;
 
-  /// Optional administrative identifier (`geocode`) supplied by the service.
+  /// 可選的行政區代碼（`geocode`）。
   final String? locationCode;
 
-  /// Latitude for the location once converted from the DTO payload.
+  /// 由 DTO 轉換得到的緯度。
   final double? latitude;
 
-  /// Longitude for the location once converted from the DTO payload.
+  /// 由 DTO 轉換得到的經度。
   final double? longitude;
 
-  /// Dataset description supplied by the API (e.g. 今明 36 小時天氣預報).
+  /// API 提供的資料集描述（例如「今明 36 小時天氣預報」）。
   final String? description;
 
-  /// Ordered collection of weather periods matched by their time windows.
+  /// 依時間區段排序的天氣資料集合。
   final List<WeatherPeriod> periods;
 
-  /// The sanitized query the user last entered.
+  /// 使用者經整理後的查詢字串。
   final String originalQuery;
 
-  /// Indicates whether a 台／臺 alias was applied during lookup.
+  /// 查詢過程是否套用了台／臺別名。
   final bool aliasApplied;
 }

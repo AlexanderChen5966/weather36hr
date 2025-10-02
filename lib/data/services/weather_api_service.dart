@@ -2,14 +2,12 @@ import 'package:dio/dio.dart';
 
 import 'package:weather36hr/data/dto/forecast_response.dart';
 
-/// Defines the contract for retrieving forecast data from the CWA API.
+/// 定義向中央氣象局取得預報資料的服務介面。
 abstract class WeatherApiService {
-  /// Fetch the 36-hour forecast for a given [locationName].
+  /// 取得指定地點的今明 36 小時預報。
   ///
-  /// Implementations will configure Dio requests, attach authentication, and
-  /// return a hydrated [ForecastResponseDto] without throwing transport errors
-  /// directly. Failures should surface through typed error handling in higher
-  /// layers.
+  /// 實作需設定 Dio 請求、帶入授權並回傳解析後的 [ForecastResponseDto]；
+  /// 傳輸層錯誤應轉換成定義好的錯誤型別往上拋出。
   Future<ForecastResponseDto> fetchForecast({
     required String locationName,
     required String authorization,
@@ -51,7 +49,7 @@ class DioWeatherApiService implements WeatherApiService {
       throw DioException(
         requestOptions: response.requestOptions,
         response: response,
-        error: 'Empty response body',
+        error: '回傳內容為空',
         type: DioExceptionType.badResponse,
       );
     }

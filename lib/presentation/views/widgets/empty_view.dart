@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-/// Shown when no search has been initiated yet.
+/// 尚未啟動搜尋時顯示的提示畫面。
 class WeatherEmptyView extends StatelessWidget {
   const WeatherEmptyView({super.key});
 

@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../states/weather_view_state.dart';
 
-/// Displays contextual messaging for categorized failures.
+/// 顯示分類後的錯誤訊息與操作按鈕。
 class WeatherErrorView extends StatelessWidget {
   const WeatherErrorView({
     super.key,

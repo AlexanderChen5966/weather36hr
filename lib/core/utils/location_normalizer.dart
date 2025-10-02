@@ -1,7 +1,6 @@
 import 'location_aliases.dart';
 
-/// Normalizes user-provided location strings and returns both canonical and raw
-/// representations.
+/// 正規化使用者輸入的地名，並保留原始與標準寫法。
 class NormalizedLocation {
   const NormalizedLocation({
     required this.original,
@@ -16,8 +15,7 @@ class NormalizedLocation {
   final bool aliasApplied;
 }
 
-/// Sanitizes [input] according to normalization notes. Returns `null` when the
-/// input is unusable and should trigger `InvalidInputError`.
+/// 依筆記整理輸入；若不可用則回傳 null，讓呼叫端觸發 `InvalidInputError`。
 NormalizedLocation? normalizeLocationInput(String input) {
   final original = input;
   final trimmed = _collapseWhitespace(input);
@@ -44,7 +42,7 @@ String _collapseWhitespace(String value) {
 }
 
 bool _containsInvalidCharacters(String value) {
-  // Allow CJK characters, whitespace, and the middot used in some names.
+  // 允許中文、空白與部分地名常見的間隔點。
   final pattern = RegExp(r'^[\u4E00-\u9FFF\s·]+$');
   return !pattern.hasMatch(value);
 }
