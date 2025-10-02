@@ -38,6 +38,9 @@ class WeatherViewModelImpl implements WeatherViewModel {
   WeatherViewState _state = const WeatherIdleState();
   bool _isDisposed = false;
 
+  //這裡增加一個Duration，只是為了顯示讀取Widget UI，使用延時讓畫面留存長一些
+  static const Duration _minimumLoadingDuration = Duration(seconds: 1);
+
   @override
   WeatherViewState get currentState => _state;
 
@@ -61,24 +64,36 @@ class WeatherViewModelImpl implements WeatherViewModel {
     }
 
     _emit(const WeatherLoadingState());
-
+    final loadingStartedAt = DateTime.now();
+    late final WeatherViewState nextState;
     try {
       final forecast = await _repository.getForecast(locationName: trimmed);
       final data = _buildViewData(forecast);
-      _emit(WeatherLoadedState(data));
+      nextState = WeatherLoadedState(data);
     } on InvalidInputError {
-      _emit(const WeatherErrorState(WeatherViewErrorType.invalidInput));
+      nextState = const WeatherErrorState(WeatherViewErrorType.invalidInput);
     } on NetworkError {
-      _emit(const WeatherErrorState(WeatherViewErrorType.network));
+      nextState = const WeatherErrorState(WeatherViewErrorType.network);
     } on ParseError {
-      _emit(const WeatherErrorState(WeatherViewErrorType.parse));
+      nextState = const WeatherErrorState(WeatherViewErrorType.parse);
     } on NotFoundError {
-      _emit(const WeatherErrorState(WeatherViewErrorType.notFound));
+      nextState = const WeatherErrorState(WeatherViewErrorType.notFound);
     } on UnknownError {
-      _emit(const WeatherErrorState(WeatherViewErrorType.unknown));
+      nextState = const WeatherErrorState(WeatherViewErrorType.unknown);
     } catch (_) {
-      _emit(const WeatherErrorState(WeatherViewErrorType.unknown));
+      nextState = const WeatherErrorState(WeatherViewErrorType.unknown);
     }
+
+    final elapsed = DateTime.now().difference(loadingStartedAt);
+    if (elapsed < _minimumLoadingDuration) {
+      final remaining = _minimumLoadingDuration - elapsed;
+      await Future<void>.delayed(remaining);
+    }
+
+    if (_isDisposed) {
+      return;
+    }
+    _emit(nextState);
   }
 
   @override
@@ -139,9 +154,16 @@ class WeatherViewModelImpl implements WeatherViewModel {
     return '${time.hour.toString().padLeft(2, '0')}:${time.minute.toString().padLeft(2, '0')}';
   }
 
+  String _formatDateTime(DateTime time) {
+    final datePart =
+        '${time.year.toString().padLeft(4, '0')}-${time.month.toString().padLeft(2, '0')}-${time.day.toString().padLeft(2, '0')}';
+    final timePart = _formatTime(time);
+    return '$datePart $timePart';
+  }
+
   WeatherPeriodDetailViewModel _toDetail(WeatherPeriod period) {
     final timeRange =
-        '${_formatTime(period.startTime)}~${_formatTime(period.endTime)}';
+        '${_formatDateTime(period.startTime)} ~ ${_formatDateTime(period.endTime)}';
     final weather = period.summary;
     final temperature = _formatTemperature(
       period.minTemperatureCelsius,

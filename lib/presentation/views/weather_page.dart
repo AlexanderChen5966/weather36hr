@@ -73,7 +73,7 @@ class _WeatherPageState extends State<WeatherPage> {
                   child: TextField(
                     controller: _controller,
                     decoration: const InputDecoration(
-                      hintText: '請輸入地名，如：臺北市',
+                      hintText: '請輸入縣市名稱，如：臺北市',
                       border: OutlineInputBorder(),
                     ),
                     textInputAction: TextInputAction.search,

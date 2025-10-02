@@ -14,7 +14,7 @@ class WeatherEmptyView extends StatelessWidget {
           const Icon(Icons.landscape, size: 64),
           const SizedBox(height: 16),
           Text(
-            '輸入台灣縣市名稱即可查詢今明36小時天氣',
+            '輸入臺灣縣市名稱即可查詢今明36小時天氣',
             style: theme.textTheme.titleMedium,
             textAlign: TextAlign.center,
           ),

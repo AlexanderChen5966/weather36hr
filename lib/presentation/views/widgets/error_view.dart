@@ -41,14 +41,18 @@ class WeatherErrorView extends StatelessWidget {
               spacing: 12,
               runSpacing: 8,
               children: [
+                // ElevatedButton(
+                //   onPressed: onRetry,
+                //   child: const Text('重試'),
+                // ),
                 ElevatedButton(
-                  onPressed: onRetry,
-                  child: const Text('重試'),
-                ),
-                TextButton(
                   onPressed: onClear,
                   child: const Text('清空'),
                 ),
+                // TextButton(
+                //   onPressed: onClear,
+                //   child: const Text('清空'),
+                // ),
               ],
             ),
           ],
